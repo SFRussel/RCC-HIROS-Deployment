@@ -18,6 +18,7 @@ import { EvaluationPage } from "@/components/evaluation/evaluation-pages";
 import { ReportsPage } from "@/components/reports/report-pages";
 import { RoleListPage, RoleFormPage } from "@/components/admin/role-pages";
 import { GroupListPage, GroupFormPage } from "@/components/admin/group-pages";
+import { BackupPage } from "@/components/admin/backup-pages";
 import { FpasPage, FpasExportPage } from "@/components/fpas/fpas-pages";
 
 // ═══════════════════════════════════════════════════════════════
@@ -126,6 +127,12 @@ export default function HomePage() {
           ) : currentSubpage?.startsWith("edit:") ? (
             <PermissionGuard require="groups.edit" fallback={<PermissionDenied />}><GroupFormPage mode="edit" groupId={currentSubpage.slice(5)} /></PermissionGuard>
           ) : <GroupListPage />}
+        </PermissionGuard>
+      ); break;
+    case "backup":
+      content = (
+        <PermissionGuard any={["system.backup", "system.restore"]} fallback={<PermissionDenied />}>
+          <BackupPage />
         </PermissionGuard>
       ); break;
     case "fpas":

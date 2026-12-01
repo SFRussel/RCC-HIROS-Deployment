@@ -12,7 +12,8 @@ export type ModuleKey =
   | "leave"
   | "reports"
   | "roles"
-  | "groups";
+  | "groups"
+  | "backup";
 
 /** Every permission identifier granted/revoked via RolePermission. */
 export const PERMISSIONS = [
@@ -78,6 +79,10 @@ export const PERMISSIONS = [
   // Biometric / Fingerprint
   "biometric.enroll",
   "biometric.manage",
+
+  // System maintenance
+  "system.backup",
+  "system.restore",
 ] as const;
 
 export type PermissionIdentifier = (typeof PERMISSIONS)[number];
@@ -94,7 +99,8 @@ export interface ModuleDef {
     | "CalendarClock"
     | "BarChart3"
     | "ShieldCheck"
-    | "Building2";
+    | "Building2"
+    | "Database";
   /** Identifiers relevant to this module — module is visible if user has ANY of them. */
   permissions: readonly string[];
 }
@@ -176,6 +182,12 @@ export const MODULES: readonly ModuleDef[] = [
     label: "Groups",
     icon: "Building2",
     permissions: ["groups.view", "groups.create", "groups.edit", "groups.delete"],
+  },
+  {
+    key: "backup",
+    label: "Backup",
+    icon: "Database",
+    permissions: ["system.backup", "system.restore"],
   },
 ] as const;
 
