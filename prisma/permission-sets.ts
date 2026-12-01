@@ -48,6 +48,8 @@ export const ALL_PERMISSIONS = [
   "groups.delete",
   "biometric.enroll",
   "biometric.manage",
+  "system.backup",
+  "system.restore",
 ];
 
 export const ACCOUNTANT_PERMS = [

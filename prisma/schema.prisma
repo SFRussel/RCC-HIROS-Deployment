@@ -440,3 +440,36 @@ model BiometricTemplate {
 
   @@unique([employeeId, fingerIndex])
 }
+
+// ---------------------------------------------------------------
+// BACKUP MANAGER
+// ---------------------------------------------------------------
+
+model BackupRecord {
+  id          String   @id @default(cuid())
+  filename    String
+  scopeLabel  String
+  moduleIds   String   @db.Text // JSON array; "full" => all modules
+  format      String // sql | json | csv
+  sizeBytes   Int
+  tableCount  Int      @default(0)
+  rowCount    Int      @default(0)
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model RestoreRecord {
+  id           String   @id @default(cuid())
+  filename     String
+  sourceType   String // app_sql | app_json | external_sql
+  mode         String // full | modules
+  safetyBackup String?
+  status       String // staged | validated | completed | failed
+  message      String?  @db.Text
+  createdById  String?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
